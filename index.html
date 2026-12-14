@@ -1,18 +1,66 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172923"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>NAGOMI Brand | 仕入れ計算</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f2f4f1;color:#172923;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:760px;margin:auto;padding:18px 16px 40px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}h1{font-size:24px;margin:4px 0}small,.muted{color:#5e6c64;font-size:12px;line-height:1.6}.brand{font-size:11px;letter-spacing:3px;color:#80682d;font-weight:800}.panel{background:white;border:1px solid #dce2dc;border-radius:15px;padding:16px;margin:12px 0}h2{font-size:16px;margin:0 0 12px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}input,select,button{font:inherit}input,select{width:100%;border:1px solid #cbd5ce;border-radius:8px;padding:11px;background:white;color:#172923;font-size:16px}input:focus,select:focus{outline:2px solid #a78c4e;outline-offset:1px}.markets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}button{cursor:pointer;border:1px solid #bdc9c0;background:white;border-radius:8px;padding:10px 7px;color:#172923;font-size:13px;font-weight:700}button.active{background:#172923;color:#fff;border-color:#172923}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.line{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #e9ece8;padding:8px 0;font-size:13px}.line:last-child{border:0}.hero{background:#172923;color:#fff;border-radius:12px;padding:14px;margin:0 0 10px}.hero .muted{color:#c6d4c9}.big{font-size:29px;font-weight:800;margin:4px 0}.negative{color:#b42318}.hero .negative{color:#ff9a92}.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.target{border:1px solid #dce2dc;padding:10px;border-radius:9px}.target.primary{border:2px solid #a78c4e;background:#fbf8ee}.target strong{display:block;font-size:18px;word-break:break-word;margin:4px 0}.warning{font-size:12px;color:#9b4516;line-height:1.6;margin:8px 0}details summary{cursor:pointer;font-weight:700;font-size:14px}a{color:#275845}footer{font-size:11px;color:#5e6c64;line-height:1.6}body.compact main{max-width:380px;margin:0;padding:8px}body.compact .panel{padding:9px;margin:6px 0;border-radius:8px}body.compact h1{font-size:18px}body.compact input,body.compact select{padding:6px;font-size:14px}body.compact label{margin:6px 0 3px}body.compact .line{padding:4px 0;font-size:12px}body.compact .hero{padding:8px}body.compact .big{font-size:22px}body.compact .target{padding:6px}body.compact .target strong{font-size:14px}body.compact button{padding:6px;font-size:11px}@media(max-width:360px){.target strong{font-size:15px}.markets{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><main><header><div><div class="brand">NAGOMI BRAND</div><h1>仕入れ利益計算</h1><small>統合版 v0.1 · 財布・バッグ・小物</small></div><button id="compact">コンパクト</button></header><section class="panel"><h2>01　仕入れ先</h2><div id="markets" class="markets"></div><p class="muted" id="rule"></p><div class="two"><div><label for="sale">予想売値（税込）</label><input id="sale" type="number" inputmode="numeric" min="1" max="100000000" step="1" placeholder="30000"></div><div><label for="bid" id="bidLabel">落札価格</label><input id="bid" type="number" inputmode="numeric" min="1" max="100000000" step="1" placeholder="15000"></div></div><details id="settings"><summary>送料・手数料・入札単位の設定</summary><div class="two"><div><label for="out">発送送料（税込）</label><input id="out" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="450"></div><div><label for="selling">販売手数料（%）</label><input id="selling" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div><div><label for="incoming">仕入れ送料・梱包費／点（税込）</label><input id="incoming" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="実際の配分額"></div><div><label for="extra">その他費用／点（税込）</label><input id="extra" type="number" min="0" max="1000000" step="1" inputmode="numeric"></div><div><label for="unit">入札単位（円・任意）</label><input id="unit" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="未設定＝1円"></div><div><label for="tax">商品代金の税</label><select id="tax"><option value="10">税抜・10%加算</option><option value="0">税込入力／税加算なし</option></select></div></div><div id="jbaBox" hidden><label for="jbaMode">JBAライブ料金</label><select id="jbaMode"><option value="campaign">キャンペーン</option><option value="normal">通常（運用規程）</option></select></div><div id="revaBox" hidden><label for="revaMode">リバオク商品区分</label><select id="revaMode"><option value="bag">財布・バッグ・小物（3%）</option><option value="apparel">アパレル（10%）</option></select></div><p class="muted">発送送料と仕入れ送料は実際の金額を入力（負担なしは0円）。エコリング梱包費253円／ケースは点数で配分し、仕入れ送料欄に含める。その他費用には振込手数料・固定費配分などを必要に応じて入力。設定は端末内に保存。</p></details><p id="warn" class="warning" role="status"></p></section><section class="panel"><h2>02　想定利益</h2><div class="hero"><div class="muted">想定利益（所得税等控除前）</div><div class="big" id="profit">—</div><div id="margin">—</div></div><div id="breakdown"></div></section><section class="panel"><h2>03　目標利益率から入札上限を逆算</h2><p id="limitNote" class="muted"></p><div class="targets" id="targets"></div><div class="two"><div><label for="custom">任意利益率（%）</label><input id="custom" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="27"></div><div><label for="goal">目標利益額（円）</label><input id="goal" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="5000"></div></div><div id="customResult" class="line"></div><div id="goalResult" class="line"></div></section><section class="panel"><details><summary>税込・税抜価格変換</summary><div class="two"><div><label for="ex">税抜価格</label><input id="ex" type="number" min="0" max="100000000" step="1"><p id="incResult" class="muted"></p></div><div><label for="inc">税込価格</label><input id="inc" type="number" min="0" max="100000000" step="1"><p id="exResult" class="muted"></p></div></div></details></section><footer>料金確認：2026年12月14日。<a href="https://support.yahoo-net.jp/SccAuctions/s/article/H000008977">ヤフオク</a> ／ <a href="https://ecoring.co.jp/policy/ecoauc/">エコリング</a> ／ <a href="https://www.brandauction.jp/net_auction/">JBAライブ</a> ／ <a href="https://www.diversity-auction.com/terms_of_use">ダイバーシティ</a> ／ <a href="https://reva-auc.com/agreement/">リバオク</a><br>端数処理は安全側の試算として税・手数料を1円単位で切り上げ。実際の精算書とは差が出る場合があります。入札単位・最低価格は実際の商品画面で確認してください。入札上限は指定の刻みの倍数を前提に計算。月会費・年会費はその他費用欄に配分しない限り含みません。</footer></main><script id="engine">
-const names={yahoo:'ヤフオク',eco:'エコリング',jba:'JBAライブ',div:'ダイバーシティ',reva:'リバオク'};
-const tiersEco=[[10000,500],[49999,1000],[99999,2000],[499999,4000],[999999,8000],[Infinity,10000]];
-const ceilRatio=(n,d)=>Math.ceil(n/d);
-function baseFee(p,m,c){if(!p)return 0;if(m==='eco')return tiersEco.find(t=>p<=t[0])[1];if(m==='jba'){if(c.jbaMode==='normal')return p<=5000?500:ceilRatio(p*(p<=20000?10:5),100);return p<=10000?500:ceilRatio(p*(p<100000?5:2),100)}if(m==='reva')return ceilRatio(p*(c.revaMode==='apparel'?10:3),100);return 0}
-function costs(p,m,c){let tax=ceilRatio(p*c.tax,100),f=baseFee(p,m,c),ft=ceilRatio(f,10);return {item:p+tax,fee:f+ft,total:p+tax+f+ft+c.incoming+c.extra}}
-function sellFee(s,c){return ceilRatio(s*Math.round(c.selling*10),1000)}
-function profit(s,p,m,c){return s-sellFee(s,c)-c.out-costs(p,m,c).total}
-function bidLimit(s,m,c,required){const budget=s-sellFee(s,c)-c.out-required;const u=c.unit;const start=m==='jba'?1000:1;let cuts=m==='jba'?(c.jbaMode==='normal'?[5001,20001]:[10001,100000]):m==='eco'?[10001,50000,100000,500000,1000000]:[];let ends=[...cuts.filter(x=>x<=s),s+1],lo=start,best=0;for(const end of ends){let l=Math.ceil(lo/u),h=Math.floor((end-1)/u);while(l<=h){let mid=Math.floor((l+h)/2),p=mid*u;if(costs(p,m,c).total<=budget){best=Math.max(best,p);l=mid+1}else h=mid-1}lo=end}return best}
-</script><script>
-const $=id=>document.getElementById(id),yen=n=>Number.isFinite(n)?'¥'+n.toLocaleString('ja-JP'):'—', rate=n=>Number.isFinite(n)?n.toFixed(1)+'%':'—';let store={};try{store=JSON.parse(localStorage.getItem('nagomi-auction-v1')||'{}')||{}}catch{}let m=names[store.market]?store.market:'eco';const shared=['out','selling'],specific=['incoming','extra','unit','tax','jbaMode','revaMode'];function persist(){try{localStorage.setItem('nagomi-auction-v1',JSON.stringify(store))}catch{}}function val(id){const e=$(id);return e.value!==''&&e.validity.valid?Number(e.value):NaN}function load(){for(const id of shared)$(id).value=store[id]??(id==='selling'?10:'');const cfg=store[m]||{};for(const id of specific)$(id).value=cfg[id]??({incoming:m==='div'?'0':'',extra:'0',unit:'',tax:m==='yahoo'?'0':'10',jbaMode:'campaign',revaMode:'bag'}[id]);$('jbaBox').hidden=m!=='jba';$('revaBox').hidden=m!=='reva';$('settings').open=!Number.isFinite(val('incoming'))||!Number.isFinite(val('out'));for(const b of $('markets').children){b.classList.toggle('active',b.dataset.market===m);b.setAttribute('aria-pressed',b.dataset.market===m)}render()}
-function config(){return {out:val('out'),selling:val('selling'),incoming:val('incoming'),extra:val('extra'),unit:$('unit').value===''?1:val('unit'),tax:val('tax'),jbaMode:$('jbaMode').value,revaMode:$('revaMode').value}}
-function rows(id,entries){$(id).replaceChildren(...entries.map(([label,value])=>{const div=document.createElement('div');div.className='line';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=label;b.textContent=value;div.append(a,b);return div}))}
-function render(){const c=config(),s=val('sale'),p=val('bid'),ok=[c.out,c.selling,c.incoming,c.extra,c.unit,c.tax].every(Number.isFinite),ready=ok&&s>0,bought=ready&&p>0, mode=c.tax===10?'税抜':'税込／税加算なし';$('bidLabel').textContent='落札価格（'+mode+'）';$('rule').textContent={yahoo:'購入手数料原則0円。ストア税抜価格は設定で10%加算。',eco:'ブランド市：落札手数料6段階、別途消費税。',jba:'ライブネット：'+(c.jbaMode==='normal'?'通常料金':'キャンペーン料金')+'。最低1,000円から試算。',div:'落札手数料・通常送料0円。商品代金に消費税。',reva:'落札手数料 '+(c.revaMode==='apparel'?'10':'3')+'%（税別）。'}[m];$('warn').textContent=!ok?'送料・設定を入力してください。未入力の費用は0円とみなさず計算を停止します。':m==='jba'&&p>0&&p<1000?'JBAライブの公表料金表の範囲外（1,000円未満）です。':'';const validBid=bought&&!(m==='jba'&&p<1000), gain=validBid?profit(s,p,m,c):NaN, co=validBid?costs(p,m,c):{};$('profit').textContent=yen(gain);$('profit').classList.toggle('negative',gain<0);$('margin').textContent='利益率 '+rate(gain/s*100);rows('breakdown',[['商品代金（税込）',yen(co.item)],['落札手数料（税込）',yen(co.fee)],['仕入れ送料・梱包費',yen(c.incoming)],['その他費用',yen(c.extra)],['総仕入れ原価',yen(co.total)],['販売手数料',yen(s>0&&Number.isFinite(c.selling)?sellFee(s,c):NaN)],['発送送料',yen(c.out)]]);$('limitNote').textContent=mode+'の落札上限。'+($('unit').value?'入札刻み '+c.unit+'円。':'参考値（1円単位）。実際の入札刻みに合わせて切り下げてください。');const limit=req=>ready?bidLimit(s,m,c,req):NaN, fmt=p=>!Number.isFinite(p)?'—':p===0?'条件なし':yen(p);$('targets').replaceChildren(...[20,25,30].map(r=>{const box=document.createElement('div');box.className='target'+(r===25?' primary':'');const a=document.createElement('small'),b=document.createElement('strong'),d=document.createElement('small');a.textContent='利益率 '+r+'%';b.textContent=fmt(limit(ceilRatio(s*r,100)));d.textContent='目標利益 '+yen(s>0?ceilRatio(s*r,100):NaN);box.append(a,b,d);return box}));const r=val('custom'),g=val('goal');$('customResult').textContent='任意利益率の上限：'+(Number.isFinite(r)?fmt(limit(ceilRatio(s*Math.round(r*10),1000))):'—');$('goalResult').textContent='目標利益額の上限：'+(Number.isFinite(g)?fmt(limit(g)):'—');$('incResult').textContent='税込 '+yen(Number.isFinite(val('ex'))?val('ex')+ceilRatio(val('ex'),10):NaN);$('exResult').textContent='税抜概算 '+yen(Number.isFinite(val('inc'))?ceilRatio(val('inc')*10,11):NaN)}
-for(const [key,name] of Object.entries(names)){const b=document.createElement('button');b.dataset.market=key;b.textContent=name;b.onclick=()=>{m=key;store.market=m;persist();$('bid').value='';load()};$('markets').append(b)}for(const e of document.querySelectorAll('input,select'))e.addEventListener('input',()=>{if(e.validity.valid){if(shared.includes(e.id))store[e.id]=e.value;else if(specific.includes(e.id)){store[m]??={};store[m][e.id]=e.value}persist()}render()});function compact(on){document.body.classList.toggle('compact',on);$('compact').textContent=on?'通常表示':'コンパクト'}$('compact').onclick=()=>{store.compact=!store.compact;compact(store.compact);persist()};compact(!!store.compact);load();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NAGOMI Brand | 仕入れ利益計算</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./css/style.css">
+<script type="module" src="./js/app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 39 20 20 39 1 20Z M13 28V12L27 28V12 M16 12l11 12"/></svg>NAGOMI <i>Brand</i></div>
+  <button id="compact">コンパクト</button>
+</header>
+<div class="heading"><h1>仕入れ利益計算</h1><button id="next">↻　次の商品</button></div>
+<nav id="markets" aria-label="仕入れ先"></nav>
+<div class="toolbar">
+  <span id="note"></span>
+  <select id="variant" aria-label="出品者・料金プラン・カテゴリー"></select>
+  <select id="tax" aria-label="商品税区分"></select>
+  <button id="temporary" aria-pressed="false">この商品だけ</button>
+  <button id="gear">費用設定</button>
+</div>
+<div id="notice" role="status"></div>
+<section class="summary">
+  <div class="prices">
+    <label>予想販売価格 <small>税込</small><span class="amount"><input id="sale" inputmode="numeric" placeholder="0">円</span></label>
+    <label>落札予定価格 <small id="basis"></small><span class="amount"><input id="bid" inputmode="numeric" placeholder="0">円</span></label>
+  </div>
+  <div class="hero" aria-live="polite">
+    <div>想定利益額 <small id="status"></small></div>
+    <strong id="profit">—</strong>
+    <div>利益率 <b id="margin">—</b></div>
+  </div>
+</section>
+<div id="warn" role="status"></div>
+<div class="heading"><h2>入札上限額</h2><small id="step"></small></div>
+<section id="targets"></section>
+<section class="panel" id="more">
+  <div class="row"><b>損益分岐点</b><div id="zero"></div></div>
+  <div class="row"><label>任意利益率 <input id="custom" inputmode="decimal" placeholder="27"> %</label><div id="customResult"></div></div>
+  <div class="row"><label>目標利益額 <input id="goal" inputmode="numeric" placeholder="5000"> 円</label><div id="goalResult"></div></div>
+</section>
+<details><summary>原価・手数料内訳</summary><div id="breakdown"></div></details>
+<details id="settings"><summary>費用・入札条件の設定</summary>
+  <p id="scope"></p>
+  <h3>販売費用 ｜ 全社共通</h3><div class="grid" id="shared"></div>
+  <h3 id="company"></h3><div class="grid" id="specific"></div>
+  <p>仕入れ送料と梱包費はまとめて入力し、合計を点数で割って切り上げます。エコリングは1ケース253円。複数ケースの場合は合計に変更してください。費用は税込、負担なしは0を入力。</p>
+  <p>入札候補は起点＋入札単位の整数倍。起点0は単位の正の倍数です。実際の開始額・刻みは商品画面で確認してください。</p>
+  <button id="reset">設定を初期化</button>
+</details>
+<details><summary>税込・税抜価格変換 ｜ 10%</summary>
+  <div class="grid"><label>税抜価格（円）<input id="ex" inputmode="numeric"><span id="incResult"></span></label>
+  <label>税込価格（円）<input id="inc" inputmode="numeric"><span id="exResult"></span></label></div>
+</details>
+<footer>仕入れ可能額は仕入れ経費を引く前の許容原価。税抜は税込額÷1.1の参考値です。<br>
+端数処理は公式未確認の試算です。初期値は切り上げ。固定費・所得税等は含みません。
+<a href="./docs/fee-sources.md">料金表と確認状況</a><span id="offline"></span></footer>
+</main>
+</body></html>
